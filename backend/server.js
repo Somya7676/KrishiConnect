@@ -1,20 +1,26 @@
+import dotenv from 'dotenv'
+dotenv.config()
 import express from 'express'
 import cors from 'cors'
-import dotenv from 'dotenv'
 import mongoose from 'mongoose'
 import authRoutes from './routes/authRoutes.js'
 import productRoutes from './routes/productRoutes.js'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-dotenv.config()
 
 
 const currentFile = fileURLToPath(import.meta.url)
 const currentDirectory = path.dirname(currentFile)
 
 const app = express()
-app.use(cors({ origin: 'http://localhost:5173' }))
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'http://localhost:5174'
+  ],
+  credentials: true
+}))
 app.use(express.json())
 
 // Serve uploaded product images
@@ -44,6 +50,7 @@ async function startServer() {
   try {
     if (process.env.MONGODB_URI) {
       await mongoose.connect(process.env.MONGODB_URI)
+      console.log('Connected database:', mongoose.connection.name)
       console.log('MongoDB connected successfully')
     } else {
       console.log('MONGODB_URI not set yet; running without database for initial setup')

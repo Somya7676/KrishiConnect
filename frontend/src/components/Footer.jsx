@@ -1,0 +1,4 @@
+import { Leaf } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import './Footer.css'
+export default function Footer(){return <footer className="site-footer"><div className="footer-inner"><div><Link to="/" className="brand footer-brand"><span className="brand-mark"><Leaf/></span><span>Krishi<span>Connect</span><small>GROWING TOGETHER</small></span></Link><p>Connecting farmers, buyers and agricultural communities through one simple marketplace.</p></div><div><b>Explore</b><Link to="/marketplace">Marketplace</Link><Link to="/sell">Sell a product</Link><Link to="/register">Create account</Link></div><div><b>Account</b><Link to="/login">Login</Link><Link to="/my-products">My products</Link></div></div><div className="footer-bottom">© 2026 KrishiConnect. All rights reserved. <span>Connecting Farmers. Empowering Agriculture.</span></div></footer>}

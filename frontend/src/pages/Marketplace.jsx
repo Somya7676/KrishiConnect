@@ -1,0 +1,9 @@
+import {useEffect,useState} from 'react'
+import {Link,useParams} from 'react-router-dom'
+import {Search,ArrowUpRight} from 'lucide-react'
+import {request,imageUrl} from '../services/api'
+import './Marketplace.css'
+export default function Marketplace(){const {category}=useParams();const [items,setItems]=useState([]);const [query,setQuery]=useState('');const [loading,setLoading]=useState(true);const [error,setError]=useState('')
+useEffect(()=>{setLoading(true);request('/api/products'+(category?'?category='+encodeURIComponent(category):'' )).then(d=>setItems(Array.isArray(d)?d:(d.products||d.data||[]))).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[category])
+const filtered=items.filter(p=>(p.name||p.title||'').toLowerCase().includes(query.toLowerCase()))
+return <section className="listing-page"><div className="listing-heading"><span className="eyebrow">KRISHICONNECT MARKETPLACE</span><h1>{category?category.replace('-',' ').replace(/\b\w/g,c=>c.toUpperCase()):'Explore the marketplace'}</h1><p>Discover agricultural products and connect with sellers.</p><label className="search-box"><Search/><input placeholder="Search products..." value={query} onChange={e=>setQuery(e.target.value)}/></label></div>{error&&<p className="form-message">{error}</p>}{loading?<p>Loading products...</p>:<div className="listing-grid">{filtered.map(p=><Link className="listing-card" to={`/product/${p._id||p.id}`} key={p._id||p.id}><img src={imageUrl(p.images?.[0]||p.image)} alt={p.name||p.title}/><div><small>{p.category||'Agriculture'}</small><h3>{p.name||p.title}</h3><b>₹ {p.price??'Contact seller'}</b><span>View details <ArrowUpRight size={15}/></span></div></Link>)}</div>}{!loading&&!filtered.length&&!error&&<div className="empty-state">No listings found yet. Try another search or check back soon.</div>}</section>}

@@ -21,6 +21,18 @@ const userSchema = new mongoose.Schema(
       maxlength: 254,
     },
 
+    phone: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: 20,
+    },
+
+    profileImage: {
+      type: String,
+      default: '',
+    },
+
     password: {
       type: String,
       required: [true, 'Password is required'],
@@ -35,13 +47,32 @@ const userSchema = new mongoose.Schema(
       enum: ['farmer', 'buyer', 'seller', 'vendor'],
       default: 'farmer',
     },
+
+    // Forgot Password OTP fields
+    resetPasswordOtpHash: {
+      type: String,
+      default: undefined,
+      select: false,
+    },
+
+    resetPasswordOtpExpires: {
+      type: Date,
+      default: undefined,
+      select: false,
+    },
+
+    resetPasswordOtpVerifiedUntil: {
+      type: Date,
+      default: undefined,
+      select: false,
+    },
   },
   {
     timestamps: true,
   }
 )
 
-// Hash password before saving the user
+// Hash password before saving
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return
 

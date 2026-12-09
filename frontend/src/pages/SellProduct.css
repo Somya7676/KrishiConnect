@@ -1,0 +1,253 @@
+.sell-page {
+  width: min(900px, 90%);
+  margin: 55px auto 90px;
+}
+
+.sell-heading {
+  text-align: center;
+  background: linear-gradient(135deg, #f0f5ec, #e8f1e5);
+  border: 1px solid #e2ebdf;
+  border-radius: 22px;
+  padding: 42px 22px;
+  margin-bottom: 30px;
+}
+
+.sell-heading h1 {
+  color: #193b29;
+  font-size: clamp(29px, 4vw, 39px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 13px 0;
+}
+
+.sell-heading p {
+  color: #748276;
+  font-size: 15px;
+  margin: 0;
+}
+
+.sell-card {
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e3ebe0;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(28, 65, 38, 0.06);
+}
+
+.sell-card-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 24px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #edf1eb;
+}
+
+.sell-card-title > span {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #edf5e9;
+  color: #397747;
+}
+
+.sell-card-title h2 {
+  color: #193b29;
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+
+.sell-card-title p {
+  color: #778579;
+  font-size: 13px;
+  margin: 0;
+}
+
+.sell-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field > label:not(.upload-zone) {
+  color: #34533b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input:not([type="file"]),
+.field select,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce6d9;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #253d2b;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #397747;
+  box-shadow: 0 0 0 3px #39774714;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a0aca0;
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.field > small {
+  color: #849184;
+  font-size: 12px;
+}
+
+.upload-zone {
+  min-height: 155px;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px dashed #cbdcc6;
+  border-radius: 14px;
+  background: #f8faf7;
+  color: #397747;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-zone:hover {
+  border-color: #548b50;
+  background: #f0f6ed;
+}
+
+.upload-zone b {
+  color: #315e3a;
+  font-size: 14px;
+}
+
+.upload-zone small {
+  color: #849184;
+  font-size: 12px;
+}
+
+.upload-zone input[type="file"] {
+  width: 100%;
+  max-width: 250px;
+  font-size: 12px;
+  color: #718073;
+}
+
+.field ul {
+  margin: 5px 0 0;
+  padding: 12px 15px 12px 32px;
+  border-radius: 10px;
+  background: #f7faf5;
+  color: #536b57;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.field li + li {
+  margin-top: 6px;
+}
+
+.sell-card .form-message {
+  margin-top: 20px;
+}
+
+.sell-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 23px;
+  border-top: 1px solid #edf1eb;
+}
+
+.sell-actions p {
+  color: #849184;
+  font-size: 13px;
+  margin: 0;
+}
+
+.sell-actions .primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .sell-page {
+    width: 92%;
+    margin: 32px auto 60px;
+  }
+
+  .sell-heading {
+    padding: 32px 17px;
+    border-radius: 17px;
+  }
+
+  .sell-heading p {
+    font-size: 14px;
+  }
+
+  .sell-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .sell-fields {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .sell-card-title {
+    align-items: flex-start;
+  }
+
+  .sell-card-title h2 {
+    font-size: 19px;
+  }
+
+  .sell-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sell-actions .primary-btn {
+    width: 100%;
+  }
+}

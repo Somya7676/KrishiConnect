@@ -1,10 +1,15 @@
 
 import express from 'express'
-
+import { uploadProfilePhoto } from '../middleware/profilePhotoMiddleware.js'
 import {
   registerUser,
   loginUser,
   getCurrentUser,
+  forgotPassword,
+  verifyResetOtp,
+  resetPassword,
+  updateCurrentUser,
+   uploadCurrentUserProfilePhoto,
 } from '../controllers/authController.js'
 
 import {
@@ -20,11 +25,24 @@ router.post('/register', registerUser)
 // Login API
 router.post('/login', loginUser)
 
+// Forgot Password APIs
+router.post('/forgot-password', forgotPassword)
+router.post('/verify-reset-otp', verifyResetOtp)
+router.post('/reset-password', resetPassword)
+
+// Profile Photo API
+router.post(
+  '/profile-photo',
+  protect,
+  uploadProfilePhoto,
+  uploadCurrentUserProfilePhoto
+)
+
 // Protected profile API
 router.get('/me', protect, getCurrentUser)
+router.patch('/me', protect, updateCurrentUser)
 
-
- // Seller-only protected route
+// Seller-only protected route
 router.get(
   '/seller-access',
   protect,
@@ -37,6 +55,5 @@ router.get(
     })
   }
 )
-
 
 export default router

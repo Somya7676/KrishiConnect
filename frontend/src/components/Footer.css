@@ -1,0 +1,126 @@
+
+/* ================================
+   KRISHICONNECT - MODERN FOOTER
+================================ */
+
+.site-footer {
+  background: linear-gradient(135deg, #102d20, #173d2b);
+  color: #dce8dd;
+  margin-top: 70px;
+  padding: 55px 0 20px;
+}
+
+.footer-inner {
+  width: min(1120px, 90%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 55px;
+}
+
+.footer-brand {
+  color: #fff;
+}
+
+.footer-brand .brand-mark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #a9d18e;
+}
+
+.footer-inner p {
+  max-width: 360px;
+  color: #afc2b2;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.footer-inner > div:not(:first-child) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-inner b {
+  color: #fff;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.footer-inner a:not(.brand) {
+  color: #b9cbbc;
+  font-size: 14px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-inner a:not(.brand):hover {
+  color: #a9d18e;
+  transform: translateX(4px);
+}
+
+.footer-bottom {
+  width: min(1120px, 90%);
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #31503d;
+  color: #a9bcac;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-bottom span {
+  color: #c3d4c5;
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+  .footer-inner {
+    gap: 35px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .site-footer {
+    padding: 40px 0 18px;
+    margin-top: 50px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+
+  .footer-inner > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-inner p {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.8;
+    gap: 5px;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner > div:first-child {
+    grid-column: auto;
+  }
+}
