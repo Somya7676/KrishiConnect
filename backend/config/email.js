@@ -1,25 +1,18 @@
 import 'dotenv/config'
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend'
 
-console.log('EMAIL_USER loaded:', !!process.env.EMAIL_USER)
-console.log(
-  'EMAIL_APP_PASSWORD loaded:',
-  !!process.env.EMAIL_APP_PASSWORD
-)
+const resend = new Resend(process.env.RESEND_API_KEY)
 
-
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_APP_PASSWORD,
-  },
-});
+console.log('RESEND_API_KEY loaded:', !!process.env.RESEND_API_KEY)
 
 export const sendOTPEmail = async (email, otp) => {
-  return transporter.sendMail({
-    from: `"KrishiConnect" <${process.env.EMAIL_USER}>`,
-    to: email,
+  if (!process.env.RESEND_API_KEY) {
+    throw new Error('RESEND_API_KEY is missing.')
+  }
+
+  const { data, error } = await resend.emails.send({
+    from: 'KrishiConnect <onboarding@resend.dev>',
+    to: [email],
     subject: 'KrishiConnect - Password Reset OTP',
     text: `Your KrishiConnect password reset OTP is ${otp}. It is valid for 5 minutes. Do not share this OTP with anyone.`,
     html: `
@@ -31,5 +24,14 @@ export const sendOTPEmail = async (email, otp) => {
         <p>If you did not request this, please ignore this email.</p>
       </div>
     `,
-  });
-};
+  })
+
+  if (error) {
+    console.error('Resend email error:', error)
+    throw new Error(error.message || 'Unable to send OTP email.')
+  }
+
+  console.log('OTP email sent successfully:', data?.id)
+
+  return data
+}
