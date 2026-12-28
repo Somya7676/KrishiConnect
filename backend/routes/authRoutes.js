@@ -1,4 +1,7 @@
-
+import {
+  startGoogleAuth,
+  handleGoogleCallback,
+} from '../controllers/googleAuthController.js'
 import express from 'express'
 import { uploadProfilePhoto } from '../middleware/profilePhotoMiddleware.js'
 import {
@@ -18,6 +21,10 @@ import {
 } from '../middleware/authMiddleware.js'
 
 const router = express.Router()
+
+// Google Gmail OAuth routes
+router.get('/google', startGoogleAuth)
+router.get('/google/callback', handleGoogleCallback)
 
 // Registration API
 router.post('/register', registerUser)
